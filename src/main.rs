@@ -5,6 +5,7 @@ use crate::commands::ping::*;
 use crate::events::on_event;
 use dotenvy::dotenv;
 use poise::serenity_prelude as serenity;
+use serenity::{ActivityData, OnlineStatus};
 use std::env;
 
 pub struct Data;
@@ -43,6 +44,8 @@ async fn main() {
 
     let mut client = serenity::ClientBuilder::new(key, intents)
         .framework(framework)
+        .activity(ActivityData::playing("🗣️Join VC!"))
+        .status(OnlineStatus::Online)
         .await
         .expect("failed to build client");
 
